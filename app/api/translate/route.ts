@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Use model from request, then environment variable, then default
-    const modelName = model || process.env.UPSTAGE_MODEL_NAME || 'solar-open'
+    const modelName = model || process.env.UPSTAGE_MODEL_NAME || 'solar-pro3'
 
     // Convert language codes to full language names
     const languageMap: Record<string, string> = {
@@ -91,6 +91,9 @@ Please maintain consistent terminology, style, and flow with the previous transl
 
 
 
+
+
+
     const response = await fetch('https://api.upstage.ai/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -116,7 +119,10 @@ Please maintain consistent terminology, style, and flow with the previous transl
     })
 
     if (!response.ok) {
-      throw new Error(`Solar API error: ${response.status}`)
+      const errorBody = await response.text()
+      console.error('Solar API error response:', response.status, errorBody)
+      console.error('API key used (first 10 chars):', apiKey?.substring(0, 10))
+      throw new Error(`Solar API error: ${response.status} - ${errorBody}`)
     }
 
     // Create a readable stream for the response

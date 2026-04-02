@@ -46,10 +46,8 @@ const targetLanguages = [
 
 // Available translation models
 const translationModels = [
-  { value: "solar-open", label: "Solar Open" },
+  { value: "solar-pro3", label: "Solar Pro3" },
   { value: "solar-pro2", label: "Solar Pro2" },
-  { value: "solar-pro2-preview", label: "Solar Pro2 Preview" },
-  { value: "solar-mini", label: "Solar Mini" },
 ]
 
 // Mock data for history
@@ -67,12 +65,12 @@ export default function SolarTranslatePage() {
   // Removed activeNav state
   const [translationInstructions, setTranslationInstructions] = useState("")
   const [instructionName, setInstructionName] = useState("")
-  const [selectedModel, setSelectedModel] = useState("solar-open")
+  const [selectedModel, setSelectedModel] = useState("solar-pro3")
   const [historyItems, setHistoryItems] = useState(mockHistoryItems)
   const [isConfigOpen, setIsConfigOpen] = useState(false)
   const [currentProjectName, setCurrentProjectName] = useState<string | null>("New Project")
   const [savedInstructionSets, setSavedInstructionSets] = useState([
-    { id: "instr1", name: "Formal Tone", instructions: "Maintain a formal tone throughout.", model: "solar-open" },
+    { id: "instr1", name: "Formal Tone", instructions: "Maintain a formal tone throughout.", model: "solar-pro3" },
     {
       id: "instr2",
       name: "Casual Blog Post",
