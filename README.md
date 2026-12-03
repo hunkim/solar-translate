@@ -113,7 +113,6 @@ The app includes built-in rate limiting to prevent API abuse:
 - Click "Translation Instructions" to expand settings
 - Choose target language (English, Korean, Japanese)
 - Add custom instructions for tone and style
-- Select translation model
 
 ### 4. **Auto-Translation**
 - Pages with substantial content auto-translate sequentially
@@ -151,14 +150,8 @@ The app includes built-in rate limiting to prevent API abuse:
 
 ## 🔧 Configuration
 
-### Translation Models
-```typescript
-const translationModels = [
-  { value: "solar-1-mini-translate", label: "Solar 1 Mini Translate (Fast)" },
-  { value: "solar-1-mini-chat", label: "Solar 1 Mini Chat (Balanced)" },
-  { value: "solar-pro", label: "Solar Pro (Premium)" }
-]
-```
+### Translation Model
+The model is set on the server, not in the UI: `UPSTAGE_MODEL_NAME` if set, otherwise `solar-mini-4-5`.
 
 ### Supported File Types
 - **Documents**: PDF, DOCX, TXT

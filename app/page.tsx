@@ -44,15 +44,6 @@ const targetLanguages = [
   { value: "ja", label: "Japanese" },
 ]
 
-// Available translation models
-// "default" lets the server decide (UPSTAGE_MODEL_NAME env, else solar-mini-4-5)
-const translationModels = [
-  { value: "default", label: "Default (server)" },
-  { value: "solar-mini-4-5", label: "Solar Mini 4.5" },
-  { value: "solar-pro3", label: "Solar Pro3" },
-  { value: "solar-pro2", label: "Solar Pro2" },
-]
-
 // Mock data for history
 const mockHistoryItems = [
   { id: "1", title: "Project Alpha - Document 1", date: "2025-06-15" },
@@ -68,7 +59,6 @@ export default function SolarTranslatePage() {
   // Removed activeNav state
   const [translationInstructions, setTranslationInstructions] = useState("")
   const [instructionName, setInstructionName] = useState("")
-  const [selectedModel, setSelectedModel] = useState("default")
   const [historyItems, setHistoryItems] = useState(mockHistoryItems)
   const [isConfigOpen, setIsConfigOpen] = useState(false)
   const [currentProjectName, setCurrentProjectName] = useState<string | null>("New Project")
@@ -321,7 +311,6 @@ export default function SolarTranslatePage() {
           targetLang: currentTargetLang,
           instructions: translationInstructions,
           previousContext,
-          model: selectedModel === "default" ? undefined : selectedModel,
         }),
         signal: abortController.signal,
       })
@@ -767,23 +756,6 @@ export default function SolarTranslatePage() {
                         value={instructionName}
                         onChange={(e) => setInstructionName(e.target.value)}
                       />
-                    </div>
-                    <div>
-                      <label htmlFor="selectedModel" className="block text-sm font-medium text-slate-700 mb-1">
-                        Model
-                      </label>
-                      <Select value={selectedModel} onValueChange={setSelectedModel}>
-                        <SelectTrigger id="selectedModel">
-                          <SelectValue placeholder="Select a model" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {translationModels.map((model) => (
-                            <SelectItem key={model.value} value={model.value}>
-                              {model.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
                     </div>
                   </div>
                 </CardContent>
