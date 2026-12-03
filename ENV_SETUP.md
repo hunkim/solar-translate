@@ -12,15 +12,17 @@ Create a `.env.local` file in the root directory of your project with the follow
 # Required: Your Upstage API key
 UPSTAGE_API_KEY=your_upstage_api_key_here
 
-# Optional: Model name for translation (defaults to 'solar-pro2')
-UPSTAGE_MODEL_NAME=solar-pro2
+# Optional: Model name for translation (defaults to 'solar-mini-4-5')
+UPSTAGE_MODEL_NAME=solar-mini-4-5
 ```
 
 ## Available Models
 
 The following models are available for `UPSTAGE_MODEL_NAME`:
 
-- `solar-pro2` (default) - Latest Solar Pro2 model
+- `solar-mini-4-5` (default) - Solar Mini 4.5
+- `solar-pro3` - Solar Pro3
+- `solar-pro2` - Solar Pro2
 - `solar-pro2-preview` - Preview version of Solar Pro2
 - `solar-mini` - Lightweight Solar model
 

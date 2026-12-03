@@ -52,7 +52,7 @@ Create `.env.local` for production:
 ```env
 # Environment variables for production
 UPSTAGE_API_KEY=your_production_api_key
-UPSTAGE_MODEL_NAME=solar-pro2  # Optional, defaults to 'solar-pro2'
+UPSTAGE_MODEL_NAME=solar-mini-4-5  # Optional, defaults to 'solar-mini-4-5'
 NEXT_PUBLIC_APP_URL=https://your-domain.com
 ```
 

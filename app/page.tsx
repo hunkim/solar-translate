@@ -45,7 +45,10 @@ const targetLanguages = [
 ]
 
 // Available translation models
+// "default" lets the server decide (UPSTAGE_MODEL_NAME env, else solar-mini-4-5)
 const translationModels = [
+  { value: "default", label: "Default (server)" },
+  { value: "solar-mini-4-5", label: "Solar Mini 4.5" },
   { value: "solar-pro3", label: "Solar Pro3" },
   { value: "solar-pro2", label: "Solar Pro2" },
 ]
@@ -65,7 +68,7 @@ export default function SolarTranslatePage() {
   // Removed activeNav state
   const [translationInstructions, setTranslationInstructions] = useState("")
   const [instructionName, setInstructionName] = useState("")
-  const [selectedModel, setSelectedModel] = useState("solar-pro3")
+  const [selectedModel, setSelectedModel] = useState("default")
   const [historyItems, setHistoryItems] = useState(mockHistoryItems)
   const [isConfigOpen, setIsConfigOpen] = useState(false)
   const [currentProjectName, setCurrentProjectName] = useState<string | null>("New Project")
@@ -318,7 +321,7 @@ export default function SolarTranslatePage() {
           targetLang: currentTargetLang,
           instructions: translationInstructions,
           previousContext,
-          model: selectedModel,
+          model: selectedModel === "default" ? undefined : selectedModel,
         }),
         signal: abortController.signal,
       })

@@ -56,8 +56,8 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Use model from request, then environment variable, then default
-    const modelName = model || process.env.UPSTAGE_MODEL_NAME || 'solar-pro3'
+    // Use model from request, then UPSTAGE_MODEL_NAME env, then default
+    const modelName = model || process.env.UPSTAGE_MODEL_NAME || 'solar-mini-4-5'
 
     // Convert language codes to full language names
     const languageMap: Record<string, string> = {

@@ -68,7 +68,7 @@ pnpm install
 
 # Add these to your .env.local file:
 UPSTAGE_API_KEY=your_upstage_api_key_here
-UPSTAGE_MODEL_NAME=solar-pro2  # Optional, defaults to 'solar-pro2'
+UPSTAGE_MODEL_NAME=solar-mini-4-5  # Optional, defaults to 'solar-mini-4-5'
 
 # Run development server
 pnpm dev
